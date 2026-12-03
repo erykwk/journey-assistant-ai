@@ -66,7 +66,7 @@ jobs:
         working-directory: ${{ matrix.service }}
 
       - name: Run Python tests
-        run: pytest -q tests
+        run: python -m pytest -q tests
         working-directory: ${{ matrix.service }}
 
   docker:
