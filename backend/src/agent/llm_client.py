@@ -17,7 +17,10 @@ WEATHER_TOOL = types.Tool(
         types.FunctionDeclaration(
             name="get_weather_forecast",
             description=(
-                "Get the current temperature and wind speed at geographic coordinates."
+                "Get current temperature and wind speed, and daily minimum and "
+                "maximum temperatures, precipitation and precipitation probability "
+                "for seven days starting today at the requested coordinates. "
+                "Dates use the location's local timezone."
             ),
             parameters=types.Schema(
                 type=types.Type.OBJECT,
@@ -53,10 +56,20 @@ async def generate_response(
             contents=contents,
             config=types.GenerateContentConfig(
                 tools=[WEATHER_TOOL],
+                system_instruction=(
+                    "Pomagasz planować podróże. Gdy pogoda ma wpływ na plan "
+                    "użytkownika, korzystaj z narzędzia pogodowego i porównuj "
+                    "prognozę dla konkretnych dat. Jeśli plan lub lokalizacja "
+                    "są niejasne, poproś o potrzebne informacje. Jeśli data "
+                    "wykracza poza otrzymaną prognozę, powiedz o tym i nie "
+                    "wymyślaj pogody. Proponuj zmiany zamiast twierdzić, "
+                    "że zmieniono plan lub rezerwacje. Nie zakładaj dostępności "
+                    "biletów ani godzin otwarcia; zaznacz, że trzeba je sprawdzić."
+                ),
                 automatic_function_calling=types.AutomaticFunctionCallingConfig(
                     disable=True,
                 ),
-                http_options=types.HttpOptions(timeout=30_000)
+                http_options=types.HttpOptions(timeout=30_000),
             ),
         )
 

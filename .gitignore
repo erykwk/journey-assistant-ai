@@ -28,7 +28,6 @@ ENV/
 
 # Docker
 .dockerignore
-docker-compose.yml
 
 # IDE / OS specific
 .vscode/

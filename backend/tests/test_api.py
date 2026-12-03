@@ -3,11 +3,13 @@ from src.main import app
 
 client = TestClient(app)
 
+
 def test_read_root():
     """Testuje główny endpoint /"""
     response = client.get("/")
     assert response.status_code == 200
     assert response.json() == {"message": "Welcome to Travel Agent Planner API"}
+
 
 def test_get_health_status():
     """Testuje endpoint /api/v1/health"""

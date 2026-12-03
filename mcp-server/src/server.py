@@ -13,7 +13,7 @@ mcp = FastMCP(
 
 @mcp.tool()
 async def get_weather_forecast(latitude: float, longitude: float) -> str:
-    """Get the current temperature and wind speed for the provided coordinates."""
+    """Get current weather and seven daily forecasts for the given coordinates."""
     return await fetch_weather(latitude, longitude)
 
 

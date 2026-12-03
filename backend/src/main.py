@@ -11,6 +11,7 @@ app = FastAPI(
 app.include_router(health_router, prefix="/api/v1")
 app.include_router(agent_router, prefix="/api/v1")
 
+
 @app.get("/", tags=["Root"])
 def read_root():
     return {"message": "Welcome to Travel Agent Planner API"}

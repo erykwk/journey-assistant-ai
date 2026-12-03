@@ -21,7 +21,21 @@
 * **CI/CD:** GitHub Actions (lint -> unit -> docker build -> E2E).
 
 ## Przydatne komendy
+### Konfiguracja
+* Skopiuj `.env.example` do `.env.google`, jeśli plik `.env.google` jeszcze nie istnieje, i ustaw lokalnie `GOOGLE_API_KEY`.
+* Instalacja narzędzi Python: `python -m pip install -r requirements-dev.txt` (z katalogu głównego).
+
+### Frontend
+* Instalacja zależności: `npm install` (z poziomu katalogu `frontend/`).
+* Lintowanie i sprawdzenie formatowania: `npm run lint`.
+* Build: `npm run build`.
+
+### Backend
+* Uruchomienie testów: `pytest tests/` (z poziomu katalogu `backend/`).
+* Linter i formatowanie: `ruff check src/ tests/` oraz `ruff format --check src/ tests/`.
+
 ### MCP Server
 * Tworzenie środowiska wirtualnego: `python -m venv .venv` oraz aktywacja `.venv\Scripts\Activate.ps1`
 * Uruchomienie testów: `pytest tests/` (z poziomu katalogu `mcp-server/`)
 * Linter (Ruff): `ruff check src/ tests/`
+* Sprawdzenie formatowania: `ruff format --check src/ tests/`

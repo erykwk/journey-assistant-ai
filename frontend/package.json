@@ -4,11 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "lint:fix": "eslint . --ext ts,tsx --fix",
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
+    "lint": "eslint src vite.config.ts --max-warnings 0 && prettier --check \"src/**/*.{ts,tsx,css}\" vite.config.ts eslint.config.js",
+    "lint:fix": "eslint src vite.config.ts --fix && prettier --write \"src/**/*.{ts,tsx,css}\" vite.config.ts eslint.config.js",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -16,6 +15,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
@@ -26,14 +26,12 @@
     "autoprefixer": "^10.7.0",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
-    "oxlint": "^1.90.0",
     "postcss": "^8.5.33",
     "prettier": "^3.10.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "~5.5.3",
+    "typescript": "~5.9.3",
     "vite": "^8.3.6"
   }
 }

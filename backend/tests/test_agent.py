@@ -136,6 +136,63 @@ def test_chat_calls_mcp_when_gemini_requests_weather(monkeypatch):
     }
 
 
+def test_chat_passes_daily_forecast_to_gemini(monkeypatch):
+    function_call_response = SimpleNamespace(
+        text=None,
+        candidates=[
+            SimpleNamespace(
+                content=types.Content(
+                    role="model",
+                    parts=[
+                        types.Part.from_function_call(
+                            name="get_weather_forecast",
+                            args={"latitude": 41.9028, "longitude": 12.4964},
+                        )
+                    ],
+                )
+            )
+        ],
+    )
+    final_response = SimpleNamespace(
+        text="Na deszczowy dzień zaplanuj muzeum; Koloseum przełóż na suchy dzień.",
+        candidates=[
+            SimpleNamespace(
+                content=types.Content(
+                    role="model",
+                    parts=[types.Part.from_text(text="Propozycja zmiany planu")],
+                )
+            )
+        ],
+    )
+    forecast = "2026-04-11: suma opadów 8.5 mm\n2026-04-12: suma opadów 0.0 mm"
+    fake_client = FakeAsyncClient([function_call_response, final_response])
+    monkeypatch.setenv("GOOGLE_API_KEY", "test-key")
+    monkeypatch.setattr(
+        llm_client.genai,
+        "Client",
+        lambda api_key: SimpleNamespace(aio=fake_client),
+    )
+    monkeypatch.setattr(
+        "src.agent.executor.call_tool", AsyncMock(return_value=forecast)
+    )
+
+    response = TestClient(app).post(
+        "/api/v1/agent/chat",
+        json={
+            "messages": [
+                {"role": "user", "content": "Planuję Koloseum 11 kwietnia."},
+                {"role": "assistant", "content": "Jak mogę pomóc?"},
+                {"role": "user", "content": "Sprawdź pogodę i zaproponuj zmianę."},
+            ]
+        },
+    )
+
+    assert response.status_code == 200
+    follow_up = fake_client.models.requests[1]["contents"]
+    assert follow_up[0].parts[0].text == "Planuję Koloseum 11 kwietnia."
+    assert follow_up[-1].parts[0].function_response.response == {"result": forecast}
+
+
 def test_chat_reports_missing_api_key(monkeypatch):
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)

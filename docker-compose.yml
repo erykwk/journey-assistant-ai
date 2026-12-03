@@ -1,0 +1,60 @@
+version: '3.8'
+
+# Definiujemy sieci, aby kontenery mogły się komunikować
+networks:
+  travel-agent-network:
+    driver: bridge
+
+services:
+  # Serwis Backend (FastAPI)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file:
+      - .env.google
+    environment:
+      MCP_SERVER_URL: http://mcp-server:8001/mcp
+    ports:
+      # Mapujemy port 8000 z kontenera na port 8000 na Twojej maszynie
+      - "8000:8000"
+    volumes:
+      # Montujemy kod źródłowy dla hot-reloading
+      # Format: [ścieżka_na_hoście]:[ścieżka_w_kontenerze]
+      - ./backend/src:/app/src
+    command: uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - travel-agent-network
+    depends_on:
+      - mcp-server
+
+  # Serwis Frontend (React + Vite)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      # Mapujemy port 3000 na hoście na port 80 w kontenerze
+      - "3000:80"
+    networks:
+      - travel-agent-network
+    depends_on:
+      - backend
+
+
+  # Serwis MCP (Model Context Protocol)
+  # Serwer MCP używa standardowego transportu Streamable HTTP.
+  mcp-server:
+    build:
+      context: ./mcp-server
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./mcp-server/src:/app/src
+    networks:
+      - travel-agent-network
+
+# W przyszłości dodamy tutaj serwis bazy danych PostgreSQL
+# volumes:
+#   postgres_data:

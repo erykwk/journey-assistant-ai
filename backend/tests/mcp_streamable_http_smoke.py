@@ -19,3 +19,5 @@ async def test_mcp_server_calls_weather_tool():
 
     assert "Temperatura:" in result
     assert "Wiatr:" in result
+    assert "Prognoza dzienna" in result
+    assert "suma opadów" in result

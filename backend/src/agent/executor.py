@@ -79,6 +79,4 @@ async def execute_agent(contents: list[types.Content]) -> str:
             )
             tool_calls += 1
 
-        contents.append(
-            types.Content(role="user", parts=function_responses)
-        )
+        contents.append(types.Content(role="user", parts=function_responses))

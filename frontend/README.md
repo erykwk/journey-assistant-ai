@@ -1,6 +1,28 @@
 # React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Czat z agentem
+
+Uruchom backend i MCP przez `docker compose up -d backend` w katalogu
+głównym repozytorium. W katalogu `frontend` uruchom `npm install` oraz
+`npm run dev`, a następnie otwórz adres podany przez Vite.
+
+Przed pierwszym uruchomieniem skopiuj plik `.env.example` do `.env.google`
+i wpisz swój klucz Gemini. Nie nadpisuj istniejącego pliku `.env.google`
+i nie umieszczaj klucza w repozytorium.
+
+Vite przekazuje żądania `/api` do backendu na `localhost:8000`. Gdy
+frontend jest uruchomiony przez Docker Compose, Nginx przekazuje je do
+serwisu `backend`. Historia rozmowy jest przechowywana w pamięci
+przeglądarki tylko do odświeżenia strony.
+
+Agent może porównać opisany w czacie plan z prognozą Open-Meteo na
+siedem dni, łącznie z bieżącym dniem w strefie czasowej miejsca.
+Zmiany są jedynie propozycjami: aplikacja nie zapisuje planu ani nie
+wysyła automatycznych powiadomień. Dostępność biletów i godziny otwarcia
+trzeba sprawdzić osobno.
+
+Uruchom `npm run lint`, aby sprawdzić kod za pomocą ESLint i Prettier.
+Polecenie `npm run lint:fix` automatycznie poprawia obsługiwane problemy.
 
 Currently, two official plugins are available:
 
@@ -10,23 +32,3 @@ Currently, two official plugins are available:
 ## React Compiler
 
 The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
