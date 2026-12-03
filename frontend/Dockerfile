@@ -1,6 +1,8 @@
 # Etap 1: Budowanie
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 WORKDIR /app
+# Binarka Cypressa jest zbędna w buildzie obrazu (i niedostępna dla Alpine).
+ENV CYPRESS_INSTALL_BINARY=0
 COPY package*.json ./
 RUN npm install
 COPY . .

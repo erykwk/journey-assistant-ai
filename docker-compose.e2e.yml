@@ -1,0 +1,24 @@
+# Środowisko dla testów E2E: bez Gemini, MCP i sekretów.
+# Backend odpowiada deterministycznie dzięki LLM_MOCK_MODE=true.
+networks:
+  e2e-network:
+    driver: bridge
+
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      LLM_MOCK_MODE: "true"
+    networks:
+      - e2e-network
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:80"
+    networks:
+      - e2e-network
+    depends_on:
+      - backend

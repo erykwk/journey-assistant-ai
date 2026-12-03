@@ -29,13 +29,15 @@
 * Instalacja zależności: `npm install` (z poziomu katalogu `frontend/`).
 * Lintowanie i sprawdzenie formatowania: `npm run lint`.
 * Build: `npm run build`.
+* Testy E2E (Cypress, wymaga Node 22+): `npx cypress install` (jednorazowo, pobiera binarkę), potem `npm run e2e` z katalogu `frontend/`. Aplikacja musi działać pod `http://localhost:3000`, np. po `docker compose -f docker-compose.e2e.yml up --build` z katalogu głównego (backend z `LLM_MOCK_MODE=true`, bez Gemini). Zatrzymanie: `docker compose -f docker-compose.e2e.yml down`.
 
 ### Backend
-* Uruchomienie testów: `pytest tests/` (z poziomu katalogu `backend/`).
+* Uruchomienie testów: `python -m pytest tests/` (z poziomu katalogu `backend/`).
+* `LLM_MOCK_MODE=true` — backend zwraca deterministyczną odpowiedź bez wywołania Gemini i MCP (używane w E2E).
 * Linter i formatowanie: `ruff check src/ tests/` oraz `ruff format --check src/ tests/`.
 
 ### MCP Server
 * Tworzenie środowiska wirtualnego: `python -m venv .venv` oraz aktywacja `.venv\Scripts\Activate.ps1`
-* Uruchomienie testów: `pytest tests/` (z poziomu katalogu `mcp-server/`)
+* Uruchomienie testów: `python -m pytest tests/` (z poziomu katalogu `mcp-server/`)
 * Linter (Ruff): `ruff check src/ tests/`
 * Sprawdzenie formatowania: `ruff format --check src/ tests/`

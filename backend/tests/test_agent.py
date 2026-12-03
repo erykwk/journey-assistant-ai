@@ -208,6 +208,28 @@ def test_chat_reports_missing_api_key(monkeypatch):
     )
 
 
+def test_chat_returns_mock_answer_without_calling_gemini(monkeypatch):
+    monkeypatch.setenv("LLM_MOCK_MODE", "true")
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    generate = AsyncMock()
+    monkeypatch.setattr("src.agent.executor.generate_response", generate)
+
+    response = TestClient(app).post(
+        "/api/v1/agent/chat",
+        json={"messages": [{"role": "user", "content": "Hello"}]},
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "response": {
+            "role": "assistant",
+            "content": "Tryb testowy: to deterministyczna odpowiedź asystenta.",
+        },
+    }
+    generate.assert_not_called()
+
+
 def test_chat_reports_gemini_timeout(monkeypatch):
     monkeypatch.setattr(
         "src.api.agent.execute_agent",

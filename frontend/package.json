@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint src vite.config.ts --max-warnings 0 && prettier --check \"src/**/*.{ts,tsx,css}\" vite.config.ts eslint.config.js",
-    "lint:fix": "eslint src vite.config.ts --fix && prettier --write \"src/**/*.{ts,tsx,css}\" vite.config.ts eslint.config.js",
-    "preview": "vite preview"
+    "lint": "eslint src cypress cypress.config.ts vite.config.ts --max-warnings 0 && prettier --check \"src/**/*.{ts,tsx,css}\" \"cypress/**/*.{ts,json}\" cypress.config.ts vite.config.ts eslint.config.js",
+    "lint:fix": "eslint src cypress cypress.config.ts vite.config.ts --fix && prettier --write \"src/**/*.{ts,tsx,css}\" \"cypress/**/*.{ts,json}\" cypress.config.ts vite.config.ts eslint.config.js",
+    "preview": "vite preview",
+    "e2e": "cypress run",
+    "e2e:open": "cypress open"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -24,6 +26,7 @@
     "@typescript-eslint/parser": "^8.74.0",
     "@vitejs/plugin-react": "^6.1.2",
     "autoprefixer": "^10.7.0",
+    "cypress": "^16.5.0",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-react-hooks": "^7.1.1",

@@ -25,6 +25,9 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
         working-directory: frontend
+        env:
+          # Binarka Cypressa jest potrzebna tylko w jobie E2E.
+          CYPRESS_INSTALL_BINARY: "0"
 
       - name: Lint frontend
         run: npm run lint
@@ -66,7 +69,7 @@ jobs:
         working-directory: ${{ matrix.service }}
 
       - name: Run Python tests
-        run: python -m pytest -q tests
+        run: pytest -q tests
         working-directory: ${{ matrix.service }}
 
   docker:
@@ -87,3 +90,38 @@ jobs:
 
       - name: Build MCP server image
         run: docker build --tag travel-agent-mcp-server:ci ./mcp-server
+
+  e2e:
+    name: Cypress E2E
+    runs-on: ubuntu-latest
+    needs: docker
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Start application (LLM_MOCK_MODE=true)
+        run: docker compose -f docker-compose.e2e.yml up --detach --build
+
+      - name: Wait for application
+        run: curl --fail --silent --retry 30 --retry-delay 2 --retry-all-errors http://localhost:3000/api/v1/health
+
+      - name: Run Cypress tests
+        uses: cypress-io/github-action@v6
+        with:
+          working-directory: frontend
+
+      - name: Upload Cypress screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: frontend/cypress/screenshots
+          if-no-files-found: ignore
+
+      - name: Show container logs
+        if: failure()
+        run: docker compose -f docker-compose.e2e.yml logs
+
+      - name: Stop application
+        if: always()
+        run: docker compose -f docker-compose.e2e.yml down

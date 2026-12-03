@@ -8,6 +8,7 @@ from src.agent.llm_client import (
     generate_response,
 )
 from src.agent.mcp_client import MCPToolError, call_tool
+from src.agent.mock import MOCK_RESPONSE, is_mock_mode
 
 MAX_TOOL_CALLS = 5
 
@@ -22,6 +23,9 @@ class WeatherArguments(BaseModel):
 
 
 async def execute_agent(contents: list[types.Content]) -> str:
+    if is_mock_mode():
+        return MOCK_RESPONSE
+
     tool_calls = 0
 
     while True:
